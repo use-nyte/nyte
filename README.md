@@ -5,6 +5,9 @@ See the [installation guide](docs/overview.md) for a quick start and an overview
 This repository assembles three container images from the current server and web `main` branches. The browser and backend can run on one origin in the combined
 image or in separate containers on the same Docker network.
 
+The combined launcher uses the server build’s `dist/bootstrap.js` and registers the browser assets
+and SPA routes before the server starts listening.
+
 | Image | Port | Runtime |
 | --- | --- | --- |
 | `ghcr.io/use-nyte/nyte-server` | `52470` | NestJS backend |
