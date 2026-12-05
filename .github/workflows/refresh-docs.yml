@@ -1,0 +1,15 @@
+name: Refresh Documentation
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  refresh:
+    uses: use-nyte/.github/.github/workflows/dispatch-automation.yml@v1.5.0
+    with:
+      event: docs-main-updated
+    secrets:
+      NYTE_AUTOMATION_PRIVATE_KEY: ${{ secrets.NYTE_AUTOMATION_PRIVATE_KEY }}

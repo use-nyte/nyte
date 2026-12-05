@@ -1,5 +1,7 @@
 # nyte
 
+See the [installation guide](docs/overview.md) for a quick start and an overview of the published images.
+
 This repository assembles three container images from the current server and web `main` branches. The browser and backend can run on one origin in the combined
 image or in separate containers on the same Docker network.
 
