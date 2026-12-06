@@ -33,6 +33,7 @@ WORKDIR /app
 COPY --from=server-deps --chown=node:node /src/nyte-server/node_modules ./server/node_modules
 COPY --from=server-build --chown=node:node /src/nyte-server/dist ./server/dist
 COPY --from=server-build --chown=node:node /src/nyte-server/package.json ./server/package.json
+RUN mkdir -p /data && chown node:node /data
 USER node
 VOLUME /data
 EXPOSE 52470

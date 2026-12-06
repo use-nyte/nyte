@@ -9,11 +9,13 @@ Use the combined Nyte image to run the web app and its backend on one port. Inst
 ```bash
 docker run --rm \
   -p 127.0.0.1:52470:52470 \
+  --volume nyte-data:/data \
   ghcr.io/use-nyte/nyte:nightly
 ```
 
 Open [http://localhost:52470](http://localhost:52470). This example binds to loopback so you can try Nyte on the same machine.
 To check that the process is responding, request `http://localhost:52470/health/live`.
+The named `nyte-data` volume keeps the SQLite database across container replacements.
 
 ## Container images
 
@@ -25,6 +27,8 @@ To check that the process is responding, request `http://localhost:52470/health/
 
 For a split deployment, attach the server and web containers to the same Docker network, give the
 server the alias `nyte-server`, and set `NYTE_SERVER_URL=http://nyte-server:52470` in the web container.
+Mount the data volume at `/data` in the server container. A host directory mounted
+there must be writable by the container's `node` user.
 
 ## Image tags
 

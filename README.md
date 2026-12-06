@@ -14,7 +14,7 @@ and SPA routes before the server starts listening.
 | `ghcr.io/use-nyte/nyte-web` | `52471` | Static web app with a liveness proxy |
 | `ghcr.io/use-nyte/nyte` | `52470` | One NestJS process serving the app and API |
 
-For the combined image, run `docker run --rm -p 127.0.0.1:52470:52470 ghcr.io/use-nyte/nyte:nightly`.
+For the combined image, run `docker run --rm -p 127.0.0.1:52470:52470 --volume nyte-data:/data ghcr.io/use-nyte/nyte:nightly`.
 For separate containers, put both on the same user-defined Docker network and give the server the
 network alias `nyte-server`. The web image accepts `NYTE_SERVER_URL` as an upstream origin, for example
 `http://nyte-server:52470`.
@@ -38,8 +38,9 @@ bash packaging/smoke.sh
 ```
 
 Use empty `components/nyte-server` and `components/nyte-web` work directories for a fresh extraction
-after updating the component checkouts. The smoke test covers liveness through all three images, SPA route reloads, and
-404 responses for missing API routes and assets.
+after updating the component checkouts. The smoke test covers liveness through
+all three images, SQLite file creation in both server images, SPA route reloads,
+and 404 responses for missing API routes and assets.
 
 ## Publication
 

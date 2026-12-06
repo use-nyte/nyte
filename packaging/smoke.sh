@@ -10,10 +10,10 @@ cleanup() {
   local result=$?
   if (( result != 0 )); then
     for container in "$server" "$web" "$combined"; do
-      docker logs "$container" 2>/dev/null || true
+      docker logs "$container" || true
     done
   fi
-  docker rm -f "$web" "$combined" "$server" >/dev/null 2>&1 || true
+  docker rm -fv "$web" "$combined" "$server" >/dev/null 2>&1 || true
   docker network rm "$network" >/dev/null 2>&1 || true
 }
 trap cleanup EXIT
@@ -50,6 +50,8 @@ combined_url="http://$(docker port "$combined" 52470/tcp)"
 check_liveness "$server_url"
 check_liveness "$web_url"
 check_liveness "$combined_url"
+docker exec "$server" test -f /data/nyte.db
+docker exec "$combined" test -f /data/nyte.db
 check_web "$web_url"
 check_web "$combined_url"
 
