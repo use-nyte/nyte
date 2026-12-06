@@ -28,7 +28,7 @@ COPY components/nyte-web/ ./
 RUN pnpm exec vite build
 
 FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS server-runtime
-ENV HOST=0.0.0.0 NODE_ENV=production PORT=52470
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=52470
 WORKDIR /app
 COPY --from=server-deps --chown=node:node /src/nyte-server/node_modules ./server/node_modules
 COPY --from=server-build --chown=node:node /src/nyte-server/dist ./server/dist
