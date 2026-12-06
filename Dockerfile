@@ -28,12 +28,13 @@ COPY components/nyte-web/ ./
 RUN pnpm exec vite build
 
 FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS server-runtime
-ENV NODE_ENV=production HOST=0.0.0.0 PORT=52470
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=52470 NYTE_DATA_DIR=/data
 WORKDIR /app
 COPY --from=server-deps --chown=node:node /src/nyte-server/node_modules ./server/node_modules
 COPY --from=server-build --chown=node:node /src/nyte-server/dist ./server/dist
 COPY --from=server-build --chown=node:node /src/nyte-server/package.json ./server/package.json
 USER node
+VOLUME /data
 EXPOSE 52470
 HEALTHCHECK CMD ["node", "-e", "fetch('http://127.0.0.1:' + process.env.PORT + '/health/live').then(r => { if (!r.ok) process.exitCode = 1 }).catch(() => { process.exitCode = 1 })"]
 
