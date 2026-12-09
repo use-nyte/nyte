@@ -2,7 +2,7 @@
 FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS build-base
 
 ENV HUSKY=0
-RUN npm install --global pnpm@12.26.0 \
+RUN npm install --global pnpm@12.28.0 \
     && printf '%s\n' '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' > /etc/nyte-pnpm-auth.npmrc
 
 FROM build-base AS server-build
