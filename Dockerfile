@@ -42,7 +42,7 @@ HEALTHCHECK CMD ["node", "-e", "fetch('http://127.0.0.1:' + process.env.PORT + '
 FROM server-runtime AS nyte-server
 CMD ["node", "server/dist/main.js"]
 
-FROM nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3 AS nyte-web
+FROM nginx:stable-alpine@sha256:f0727776f9401cbf050049551a438f4a5343b007220b14c9432af54a0bb9a849 AS nyte-web
 ENV NYTE_SERVER_URL=http://nyte-server:52470
 COPY packaging/web.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=web-build /src/nyte-web/dist/ /usr/share/nginx/html/
