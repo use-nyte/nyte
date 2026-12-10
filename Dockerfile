@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
-FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS build-base
+FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS build-base
 
 ENV HUSKY=0
 RUN npm install --global pnpm@12.28.0 \
@@ -27,7 +27,7 @@ RUN --mount=type=secret,id=npm_token,env=NODE_AUTH_TOKEN,required=true \
 COPY components/nyte-web/ ./
 RUN pnpm exec vite build
 
-FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS server-runtime
+FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS server-runtime
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=52470 NYTE_DATA_DIR=/data
 WORKDIR /app
 COPY --from=server-deps --chown=node:node /src/nyte-server/node_modules ./server/node_modules
